@@ -1,0 +1,27 @@
+DirectoryIndex index.php index.html
+AddDefaultCharset UTF-8
+Options +FollowSymlinks -MultiViews -Indexes
+
+# Block direct access to sensitive config, backup, SQL, doc, and hidden files
+<FilesMatch "(^\.|^php\.ini$|^README\.md$|\.(sql|ini|log|md|bak|sh|env)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+RewriteEngine On
+
+# Allow admin, uploads, and images to be served directly
+RewriteRule ^(admin|uploads|images)(/.*)?$ - [L]
+
+# Allow existing files or directories
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route all other frontend requests to login/index
+RewriteRule ^ index.php [L]

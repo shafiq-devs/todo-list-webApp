@@ -1,0 +1,393 @@
+/* ==========================================================================
+   Unified Vibrant 5-Color Theme (#ffbe0b, #fb5607, #ff006e, #8338ec, #3a86ff)
+   ========================================================================== */
+:root {
+  --in-oklab: ;
+  --c-amber: #ffbe0b;
+  --c-orange: #fb5607;
+  --c-pink: #ff006e;
+  --c-purple: #8338ec;
+  --c-blue: #3a86ff;
+
+  --c-blue-dark: #1d64dc;
+  --c-purple-dark: #6422c4;
+  --c-pink-dark: #cc0058;
+  --c-orange-dark: #c94203;
+  --c-amber-dark: #8a6100;
+
+  --c-blue-soft: #eef4ff;
+  --c-purple-soft: #f3ecff;
+  --c-pink-soft: #ffe8f2;
+  --c-orange-soft: #fff1eb;
+  --c-amber-soft: #fff8e1;
+
+  --brand-ink: #0f172a;
+  --brand-border: #dbe7fb;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. Header & Navbar
+   -------------------------------------------------------------------------- */
+.skin-blue .main-header {
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--c-amber), var(--c-orange), var(--c-pink), var(--c-purple), var(--c-blue)) 1;
+}
+
+.skin-blue .main-header .navbar {
+  background: linear-gradient(90deg, var(--c-blue) 0%, var(--c-purple) 100%);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 3px 14px -4px rgba(58, 134, 255, 0.35);
+}
+
+.skin-blue .main-header .navbar .nav > li > a,
+.skin-blue .main-header .navbar .sidebar-toggle {
+  color: #ffffff;
+}
+
+.skin-blue .main-header .navbar .nav > li > a:hover,
+.skin-blue .main-header .navbar .nav > li > a:active,
+.skin-blue .main-header .navbar .nav > li > a:focus,
+.skin-blue .main-header .navbar .nav .open > a,
+.skin-blue .main-header .navbar .nav .open > a:hover,
+.skin-blue .main-header .navbar .nav .open > a:focus,
+.skin-blue .main-header .navbar .nav > .active > a,
+.skin-blue .main-header .navbar .sidebar-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.skin-blue .main-header .logo {
+  background: #ffffff;
+  color: var(--c-blue-dark);
+  border-right: 1px solid var(--brand-border);
+  border-bottom: 1px solid var(--brand-border);
+}
+
+.skin-blue .main-header .logo:hover {
+  background: var(--c-blue-soft);
+}
+
+.skin-blue .main-header li.user-header {
+  background: linear-gradient(135deg, var(--c-blue) 0%, var(--c-purple) 100%);
+}
+
+.skin-blue .main-header li.user-header > p,
+.skin-blue .main-header li.user-header > p > small {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .skin-blue .main-header .logo {
+    display: none !important;
+  }
+  .main-sidebar,
+  .left-side {
+    padding-top: 50px !important;
+  }
+  .skin-blue .main-header .navbar .dropdown-menu li.divider {
+    background-color: var(--brand-border);
+  }
+  .skin-blue .main-header .navbar .dropdown-menu li a {
+    color: var(--brand-ink);
+  }
+  .skin-blue .main-header .navbar .dropdown-menu li a:hover {
+    background: var(--c-blue-soft);
+    color: var(--c-blue-dark);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Clean Light Left Sidebar with Vibrant Palette Accents
+   -------------------------------------------------------------------------- */
+.skin-blue .wrapper,
+.skin-blue .main-sidebar,
+.skin-blue .left-side {
+  background-color: #ffffff;
+  background-image: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+}
+
+.skin-blue .main-sidebar {
+  border-right: 1px solid var(--brand-border);
+  box-shadow: 4px 0 22px -10px rgba(15, 23, 42, 0.10);
+}
+
+.skin-blue .sidebar {
+  padding-top: 12px;
+  padding-bottom: 24px;
+}
+
+.skin-blue .sidebar-menu {
+  padding: 0 10px;
+}
+
+.skin-blue .sidebar-menu > li {
+  margin-bottom: 4px;
+}
+
+.skin-blue .sidebar-menu > li.header {
+  color: #64748b;
+  background: transparent;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.skin-blue .sidebar a,
+.skin-blue .sidebar-menu > li > a {
+  color: #334155;
+}
+
+.skin-blue .sidebar-menu > li > a {
+  font-weight: 600;
+  font-size: 13.5px;
+  border-left: 3px solid transparent;
+  border-radius: 10px;
+  padding: 10px 12px;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.skin-blue .sidebar-menu > li > a > .fa {
+  color: var(--c-blue);
+  width: 22px;
+  transition: color 0.16s ease;
+}
+
+.skin-blue .sidebar-menu > li > a:focus-visible,
+.skin-blue .treeview-menu > li > a:focus-visible {
+  outline: 2px solid var(--c-blue);
+  outline-offset: 1px;
+}
+
+.skin-blue .sidebar-menu > li:hover > a {
+  color: var(--c-blue-dark);
+  background: var(--c-blue-soft);
+  border-left-color: var(--c-blue);
+}
+
+.skin-blue .sidebar-menu > li:hover > a > .fa {
+  color: var(--c-purple);
+}
+
+.skin-blue .sidebar-menu > li.active > a,
+.skin-blue .sidebar-menu > li.menu-open > a {
+  color: #ffffff;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--c-blue) 0%, var(--c-purple) 100%);
+  border-left-color: var(--c-amber);
+  box-shadow: 0 4px 12px -4px rgba(58, 134, 255, 0.45);
+}
+
+.skin-blue .sidebar-menu > li.active > a > .fa,
+.skin-blue .sidebar-menu > li.menu-open > a > .fa {
+  color: #ffffff;
+}
+
+.skin-blue .sidebar-menu > li > .treeview-menu {
+  margin: 4px 2px 6px 10px;
+  padding: 6px 4px 6px 8px;
+  background: #f4f7ff;
+  border-left: 2px solid var(--c-purple);
+  border-radius: 0 10px 10px 0;
+}
+
+.skin-blue .treeview-menu > li > a {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 10px;
+  border-radius: 8px;
+}
+
+.skin-blue .treeview-menu > li > a > .fa {
+  color: var(--c-purple);
+  font-size: 12px;
+}
+
+.skin-blue .treeview-menu > li > a:hover {
+  color: var(--c-blue-dark);
+  background: #ffffff;
+}
+
+.skin-blue .treeview-menu > li.active > a {
+  color: var(--c-pink-dark);
+  font-weight: 700;
+  background: #ffffff;
+  box-shadow: inset 3px 0 0 var(--c-pink);
+}
+
+.skin-blue .treeview-menu > li.active > a > .fa {
+  color: var(--c-pink);
+}
+
+@media (min-width: 768px) {
+  .sidebar-mini.sidebar-collapse .skin-blue .sidebar-menu > li > a {
+    padding: 12px 5px;
+    border-radius: 8px;
+  }
+  .sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > a > span:not(.pull-right),
+  .sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu {
+    background-color: #ffffff;
+    color: var(--brand-ink);
+    border: 1px solid var(--brand-border);
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Global Admin Pages & Components
+   -------------------------------------------------------------------------- */
+.content-wrapper,
+.right-side {
+  background-color: #f4f7fc;
+}
+
+.box {
+  border-radius: 14px;
+  border-top: 3px solid var(--c-blue);
+  box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.08);
+}
+
+.box.box-primary,
+.box.box-info {
+  border-top-color: var(--c-blue);
+}
+
+.box.box-primary > .box-header,
+.box.box-info > .box-header {
+  background: linear-gradient(90deg, var(--c-blue-soft) 0%, #ffffff 100%);
+  color: var(--brand-ink);
+  border-bottom: 1px solid var(--brand-border);
+  border-radius: 11px 11px 0 0;
+}
+
+.box-header .box-title {
+  font-weight: 700;
+  color: var(--brand-ink);
+}
+
+/* Dashboard KPI Boxes using the 5-color palette */
+.small-box {
+  border-radius: 14px;
+  box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.16);
+}
+
+.small-box > .small-box-footer {
+  border-radius: 0 0 14px 14px;
+  font-weight: 600;
+}
+
+.small-box.bg-aqua {
+  background: linear-gradient(135deg, var(--c-blue) 0%, #2563eb 100%) !important;
+  color: #ffffff !important;
+}
+
+.small-box.bg-yellow {
+  background: linear-gradient(135deg, var(--c-amber) 0%, #f59e0b 100%) !important;
+  color: var(--brand-ink) !important;
+}
+
+.small-box.bg-yellow .inner h3,
+.small-box.bg-yellow .inner p,
+.small-box.bg-yellow > .small-box-footer {
+  color: var(--brand-ink) !important;
+}
+
+.small-box.bg-green {
+  background: linear-gradient(135deg, var(--c-purple) 0%, var(--c-purple-dark) 100%) !important;
+  color: #ffffff !important;
+}
+
+.small-box.bg-red {
+  background: linear-gradient(135deg, var(--c-pink) 0%, var(--c-orange) 100%) !important;
+  color: #ffffff !important;
+}
+
+/* Buttons, Badges & Pagination */
+.btn-primary {
+  background: linear-gradient(135deg, var(--c-blue) 0%, var(--c-purple) 100%);
+  border-color: var(--c-blue-dark);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary.active {
+  background: linear-gradient(135deg, var(--c-blue-dark) 0%, var(--c-purple-dark) 100%);
+  border-color: var(--c-purple-dark);
+  color: #ffffff;
+}
+
+.btn-success {
+  background-color: var(--c-blue);
+  border-color: var(--c-blue-dark);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:active {
+  background-color: var(--c-blue-dark);
+  border-color: var(--c-blue-dark);
+  color: #ffffff;
+}
+
+.label-primary,
+.badge.bg-light-blue {
+  background-color: var(--c-blue);
+  color: #ffffff;
+}
+
+.label-info {
+  background-color: var(--c-purple);
+  color: #ffffff;
+}
+
+.pagination > .active > a,
+.pagination > .active > a:hover,
+.pagination > .active > a:focus,
+.pagination > .active > span {
+  background-color: var(--c-blue);
+  border-color: var(--c-blue-dark);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.nav-tabs-custom > .nav-tabs > li.active {
+  border-top-color: var(--c-blue);
+}
+
+.table > thead > tr > th,
+.table > tbody > tr > th {
+  background-color: var(--c-blue-soft);
+  color: var(--brand-ink);
+  border-bottom: 2px solid var(--brand-border);
+}
+
+.form-control:focus {
+  border-color: var(--c-blue);
+  box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.22);
+}
+
+/* Forced Colors / High Contrast Mode support */
+@media (forced-colors: active) {
+  .skin-blue .main-header .navbar,
+  .skin-blue .main-sidebar,
+  .skin-blue .main-header .logo,
+  .box,
+  .small-box {
+    border-color: CanvasText;
+  }
+  .skin-blue .sidebar-menu > li.active > a,
+  .skin-blue .treeview-menu > li.active > a {
+    outline: 2px solid Highlight;
+  }
+}

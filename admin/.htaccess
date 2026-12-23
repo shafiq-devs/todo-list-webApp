@@ -1,0 +1,19 @@
+DirectoryIndex index.php
+AddDefaultCharset utf-8
+
+Options +FollowSymlinks -MultiViews -Indexes
+
+<IfModule php_module>
+    php_flag display_errors Off
+    php_flag display_startup_errors Off
+</IfModule>
+
+RewriteEngine on
+
+# Do not rewrite real files or directories
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route clean admin paths (including nested paths like demo/forms, users/edit/1)
+RewriteRule ^([0-9a-zA-Z_/-]+)$ page.php?route=$1 [QSA,L]

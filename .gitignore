@@ -1,0 +1,17 @@
+# Sensitive local configuration
+/config/database.php
+
+# Logs and runtime data
+/storage/logs/*.log
+/error_log
+/admin/error_log
+
+# Large local archives and backups
+*.zip
+/_frontend_backup/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
